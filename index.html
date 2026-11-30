@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT ASAS Gasal Seni Rupa Kelas VIII - SMP NU Al Ma'ruf Kudus</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        nu: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        gold: {
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print styles for clean PDF / Paper report */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-break-inside {
+                break-inside: avoid;
+            }
+            .shadow-lg, .shadow-md, .shadow-sm, .shadow-xl {
+                box-shadow: none !important;
+            }
+            .border {
+                border-color: #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-nu-600 selection:text-white">
+
+    <!-- ==================== MODAL DIALOG KUSTOM (PENGGANTI ALERT/CONFIRM) ==================== -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 transform transition-all">
+            <div class="flex items-center gap-3 mb-4">
+                <div id="modal-icon-bg" class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                    <svg id="modal-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <h3 id="modal-title" class="text-lg font-display font-bold text-slate-900">Konfirmasi</h3>
+            </div>
+            <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+            <div id="modal-actions" class="flex justify-end gap-3">
+                <button id="modal-cancel" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+                <button id="modal-confirm" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-nu-700 hover:bg-nu-800 shadow-sm transition">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER UTAMA ==================== -->
+    <header class="bg-gradient-to-r from-nu-900 via-nu-800 to-nu-900 text-white shadow-md sticky top-0 z-30 border-b-4 border-gold-500 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Identitas Sekolah & Ujian -->
+            <div class="flex items-center gap-3">
+                <!-- Emblem / Logo Seni & Sekolah (SVG) -->
+                <div class="w-11 h-11 rounded-xl bg-white/10 border border-gold-400/50 flex items-center justify-center shrink-0 shadow-inner">
+                    <svg class="w-7 h-7 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L14.8 8.5L22 9.2L16.5 13.9L18.2 21L12 17.2L5.8 21L7.5 13.9L2 9.2L9.2 8.5L12 2Z" />
+                        <circle cx="12" cy="12" r="3" fill="currentColor" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-gold-500 text-nu-950">CBT ASAS GASAL</span>
+                        <span class="text-xs text-nu-200 hidden sm:inline">TA 2026/2027</span>
+                    </div>
+                    <h1 class="font-display font-bold text-sm sm:text-base md:text-lg leading-tight mt-0.5">
+                        SMP NU AL MA'RUF KUDUS
+                    </h1>
+                    <p class="text-xs text-nu-100">Seni Budaya (Seni Rupa) • Kelas VIII (Fase D)</p>
+                </div>
+            </div>
+
+            <!-- Status Timer & Info Peserta saat Ujian Berlangsung -->
+            <div id="exam-header-controls" class="hidden items-center gap-3 sm:gap-4 ml-auto">
+                <div class="hidden md:block text-right">
+                    <div id="header-student-name" class="text-sm font-semibold text-white truncate max-w-[180px]">Nama Siswa</div>
+                    <div id="header-student-meta" class="text-xs text-nu-200">Kelas VIII • Absen 00</div>
+                </div>
+                
+                <!-- Timer Box -->
+                <div id="timer-container" class="flex items-center gap-2 bg-nu-950/70 border border-gold-400/40 px-3.5 py-2 rounded-xl">
+                    <svg class="w-5 h-5 text-gold-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <div>
+                        <div class="text-[10px] uppercase tracking-wider text-nu-300 leading-none">Sisa Waktu</div>
+                        <div id="timer-display" class="font-mono font-bold text-base sm:text-lg text-gold-400 leading-tight">90:00</div>
+                    </div>
+                </div>
+
+                <!-- Tombol Toggle Drawer Navigasi (Mobile) -->
+                <button id="mobile-nav-btn" onclick="toggleMobileDrawer()" class="lg:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 transition" aria-label="Daftar Nomor Soal">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HALAMAN 1: LOGIN / IDENTITAS SISWA ==================== -->
+    <main id="view-login" class="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-8">
+        <div class="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+            
+            <!-- Panel Kiri: Informasi Ujian -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-nu-800 via-nu-900 to-slate-900 text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                <!-- Dekorasi Latar Belakang Geometris Seni -->
+                <div class="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-gold-500/10 border border-gold-400/20 pointer-events-none"></div>
+                <div class="absolute -left-10 top-1/2 w-32 h-32 rounded-full bg-nu-500/10 pointer-events-none"></div>
+
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/20 text-gold-300 border border-gold-400/30 mb-4">
+                        Asesmen Sumatif Akhir Semester
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight mb-2">
+                        Seni Budaya <span class="text-gold-400">(Seni Rupa)</span>
+                    </h2>
+                    <p class="text-sm text-nu-200 mb-6">
+                        Kelas VIII (Fase D) • Semester Gasal<br>
+                        Tahun Ajaran 2026/2027
+                    </p>
+
+                    <div class="space-y-3 text-sm bg-white/5 p-4 rounded-2xl border border-white/10">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                            <span class="text-nu-200">Penyusun Soal</span>
+                            <span class="font-semibold text-right">Vania Febianti, S.Pd., M.Pd</span>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                            <span class="text-nu-200">Jumlah Soal</span>
+                            <span class="font-semibold">40 PG & 5 Uraian</span>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                            <span class="text-nu-200">Alokasi Waktu</span>
+                            <span class="font-semibold text-gold-400">90 Menit</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-nu-200">Penyimpanan</span>
+                            <span class="font-semibold text-emerald-300">Otomatis (Auto-Save)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-white/10 text-xs text-nu-300 leading-relaxed">
+                    <strong>Petunjuk Singkat:</strong> Berdoalah sebelum mengerjakan. Pastikan identitas diri diisi dengan benar. Jawaban tersimpan otomatis pada perangkat Anda.
+                </div>
+            </div>
+
+            <!-- Panel Kanan: Form Login Siswa -->
+            <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+                <div class="mb-6">
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Identitas Peserta Ujian</h3>
+                    <p class="text-sm text-slate-500 mt-1">Silakan lengkapi data diri Anda untuk memulai asesmen.</p>
+                </div>
+
+                <!-- Banner Lanjutkan Sesi Jika Ada Data Tersimpan -->
+                <div id="resume-banner" class="hidden mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                    <div class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-amber-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <div class="flex-1">
+                            <h4 class="text-sm font-bold text-amber-900">Sesi Ujian Ditemukan!</h4>
+                            <p id="resume-info" class="text-xs text-amber-800 mt-0.5">Atas nama ...</p>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <button type="button" onclick="resumeSession()" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition">
+                                    Lanjutkan Ujian Sebelumnya
+                                </button>
+                                <button type="button" onclick="clearSavedSession(true)" class="px-3.5 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-800 hover:bg-amber-100 text-xs font-semibold transition">
+                                    Hapus & Mulai Baru
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="login-form" onsubmit="startExam(event)" class="space-y-5">
+                    <div>
+                        <label for="input-nama" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Nama Lengkap Siswa <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="input-nama" required placeholder="Contoh: Ahmad Zaki Pratama"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-nu-600 focus:ring-2 focus:ring-nu-500/20 outline-none text-sm transition">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="input-kelas" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Kelas <span class="text-red-500">*</span>
+                            </label>
+                            <select id="input-kelas" required
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-nu-600 focus:ring-2 focus:ring-nu-500/20 outline-none text-sm bg-white transition">
+                                <option value="" disabled selected>Pilih Kelas</option>
+                                <option value="VIII A">Kelas VIII A</option>
+                                <option value="VIII B">Kelas VIII B</option>
+                                <option value="VIII C">Kelas VIII C</option>
+                                <option value="VIII D">Kelas VIII D</option>
+                                <option value="VIII E">Kelas VIII E</option>
+                                <option value="VIII F">Kelas VIII F</option>
+                                <option value="VIII G">Kelas VIII G</option>
+                                <option value="VIII H">Kelas VIII H</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="input-absen" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                                Nomor Absen <span class="text-red-500">*</span>
+                            </label>
+                            <input type="number" id="input-absen" required min="1" max="50" placeholder="Contoh: 14"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-nu-600 focus:ring-2 focus:ring-nu-500/20 outline-none text-sm transition">
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit"
+                            class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-nu-700 to-nu-600 hover:from-nu-800 hover:to-nu-700 text-white font-display font-bold text-base shadow-lg shadow-nu-700/25 flex items-center justify-center gap-2 transition transform active:scale-[0.99]">
+                            <span>Mulai Mengerjakan Ujian</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== HALAMAN 2: ANTARMUKA UJIAN (CBT INTERFACE) ==================== -->
+    <main id="view-exam" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- AREA SOAL UTAMA (KIRI - 8 KOLOM) -->
+            <div class="lg:col-span-8 flex flex-col gap-4">
+                
+                <!-- Tab Pemisah Bagian A (PG) dan Bagian B (Uraian) -->
+                <div class="bg-white p-2 rounded-2xl shadow-sm border border-slate-200 flex gap-2">
+                    <button id="tab-pg" onclick="switchSection('PG')"
+                        class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-nu-700 text-white shadow-sm">
+                        <span>Bagian A: Pilihan Ganda</span>
+                        <span id="badge-pg-count" class="text-xs px-2 py-0.5 rounded-full bg-white/20">0/40</span>
+                    </button>
+                    <button id="tab-uraian" onclick="switchSection('URAIAN')"
+                        class="flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100">
+                        <span>Bagian B: Uraian</span>
+                        <span id="badge-uraian-count" class="text-xs px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">0/5</span>
+                    </button>
+                </div>
+
+                <!-- Kartu Soal -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                    <!-- Header Kartu Soal -->
+                    <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-3">
+                            <span id="q-type-label" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-nu-100 text-nu-800">
+                                Pilihan Ganda
+                            </span>
+                            <h2 class="font-display font-bold text-lg text-slate-900">
+                                Soal Nomor <span id="q-number-display" class="text-nu-700">1</span>
+                            </h2>
+                        </div>
+                        <span id="q-topic-badge" class="text-xs font-medium text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200">
+                            Lingkup Materi
+                        </span>
+                    </div>
+
+                    <!-- Isi Pertanyaan & Ilustrasi SVG -->
+                    <div class="p-6 sm:p-8">
+                        <!-- Kontainer Gambar/Ilustrasi SVG jika soal memiliki ilustrasi -->
+                        <div id="q-illustration-box" class="hidden mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center">
+                            <div id="q-illustration-svg" class="w-full max-w-md flex justify-center"></div>
+                            <p id="q-illustration-caption" class="text-xs text-slate-500 italic mt-2 text-center"></p>
+                        </div>
+
+                        <!-- Teks Pertanyaan -->
+                        <div id="q-text" class="text-base sm:text-lg text-slate-800 font-medium leading-relaxed mb-6">
+                            Memuat soal...
+                        </div>
+
+                        <!-- Kontainer Opsi Jawaban PG -->
+                        <div id="q-options-container" class="space-y-3">
+                            <!-- Di-render melalui JS -->
+                        </div>
+
+                        <!-- Kontainer Jawaban Uraian -->
+                        <div id="q-essay-container" class="hidden">
+                            <label for="essay-textarea" class="block text-sm font-semibold text-slate-700 mb-2">
+                                Tuliskan jawaban uraian Anda secara jelas dan lengkap:
+                            </label>
+                            <textarea id="essay-textarea" rows="6" oninput="handleEssayInput(this.value)"
+                                placeholder="Ketik jawaban Anda di sini..."
+                                class="w-full p-4 rounded-2xl border border-slate-300 focus:border-nu-600 focus:ring-2 focus:ring-nu-500/20 outline-none text-sm sm:text-base leading-relaxed transition"></textarea>
+                            <div class="flex justify-between items-center mt-2 text-xs text-slate-500">
+                                <span>Tersimpan otomatis saat mengetik</span>
+                                <span id="essay-char-count">0 karakter</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Navigasi Soal (Sebelumnya, Ragu-ragu, Selanjutnya) -->
+                    <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+                        <button id="btn-prev" onclick="prevQuestion()"
+                            class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                            <span>Sebelumnya</span>
+                        </button>
+
+                        <button id="btn-doubt" onclick="toggleDoubt()"
+                            class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 border border-amber-300 font-semibold text-sm flex items-center gap-2 transition">
+                            <input type="checkbox" id="checkbox-doubt" class="w-4 h-4 accent-amber-600 pointer-events-none">
+                            <span>Ragu-ragu</span>
+                        </button>
+
+                        <button id="btn-next" onclick="nextQuestion()"
+                            class="px-5 py-2.5 rounded-xl bg-nu-700 hover:bg-nu-800 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition">
+                            <span id="btn-next-label">Selanjutnya</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL NAVIGASI NOMOR SOAL (KANAN - 4 KOLOM DESKTOP / DRAWER MOBILE) -->
+            <aside id="nav-sidebar" class="fixed inset-y-0 right-0 z-40 w-80 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 lg:static lg:translate-x-0 lg:w-auto lg:col-span-4 lg:rounded-3xl lg:shadow-sm lg:border lg:border-slate-200 flex flex-col max-h-screen lg:max-h-[calc(100vh-6rem)] lg:sticky lg:top-24">
+                
+                <!-- Header Sidebar (Mobile Close Button) -->
+                <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                    <div>
+                        <h3 class="font-display font-bold text-slate-900">Navigasi Nomor Soal</h3>
+                        <p class="text-xs text-slate-500">Klik nomor untuk berpindah soal</p>
+                    </div>
+                    <button onclick="toggleMobileDrawer()" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Grid Nomor Soal (Scrollable) -->
+                <div class="p-5 overflow-y-auto flex-1 space-y-6">
+                    <!-- Grid Bagian A: PG -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Bagian A: Pilihan Ganda (1-40)</span>
+                        </div>
+                        <div id="grid-nav-pg" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2">
+                            <!-- Di-render via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Grid Bagian B: Uraian -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Bagian B: Uraian (1-5)</span>
+                        </div>
+                        <div id="grid-nav-uraian" class="grid grid-cols-5 gap-2">
+                            <!-- Di-render via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Legenda Warna -->
+                    <div class="pt-4 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded bg-nu-600 inline-block"></span>
+                            <span>Sudah Dijawab</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded bg-amber-400 inline-block"></span>
+                            <span>Ragu-ragu</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+                            <span>Belum Dijawab</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded ring-2 ring-blue-600 bg-white inline-block"></span>
+                            <span>Sedang Aktif</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Selesai & Kumpulkan -->
+                <div class="p-5 border-t border-slate-200 bg-slate-50 lg:rounded-b-3xl">
+                    <button onclick="confirmFinishExam()"
+                        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-700 to-nu-600 hover:from-emerald-800 hover:to-nu-700 text-white font-display font-bold text-sm shadow-md flex items-center justify-center gap-2 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>Selesai & Kumpulkan Ujian</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Backdrop Drawer Mobile -->
+            <div id="mobile-drawer-backdrop" onclick="toggleMobileDrawer()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+        </div>
+    </main>
+
+    <!-- ==================== HALAMAN 3: HASIL, SKOR & PEMBAHASAN ==================== -->
+    <main id="view-result" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Header Khusus Cetak (Print Only) -->
+        <div class="hidden print-only mb-6 border-b-2 border-slate-800 pb-4 text-center">
+            <h1 class="text-xl font-bold uppercase">LAPORAN HASIL ASESMEN SUMATIF AKHIR SEMESTER (ASAS) GASAL</h1>
+            <h2 class="text-lg font-bold">SMP NU AL MA'RUF KUDUS • TAHUN AJARAN 2026/2027</h2>
+            <p class="text-sm">Mata Pelajaran: Seni Budaya (Seni Rupa) • Kelas VIII (Fase D)</p>
+        </div>
+
+        <!-- Kartu Ringkasan Hasil -->
+        <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden mb-8">
+            <div class="bg-gradient-to-r from-nu-900 to-nu-800 text-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gold-500 text-nu-950 mb-2">
+                        UJIAN TELAH SELESAI
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Hasil Asesmen Seni Rupa</h2>
+                    <p class="text-nu-200 text-sm mt-1">Penyusun Soal: Vania Febianti, S.Pd., M.Pd</p>
+                </div>
+
+                <!-- Kotak Skor PG -->
+                <div class="bg-white/10 backdrop-blur-md border border-gold-400/40 rounded-2xl p-4 sm:p-5 text-center min-w-[180px] self-stretch md:self-auto flex flex-col justify-center">
+                    <div class="text-xs uppercase tracking-wider text-gold-300 font-semibold">Skor Pilihan Ganda</div>
+                    <div id="result-pg-score" class="font-display text-4xl sm:text-5xl font-extrabold text-white my-1">0</div>
+                    <div id="result-pg-detail" class="text-xs text-nu-200">Benar 0 dari 40 Soal</div>
+                </div>
+            </div>
+
+            <!-- Identitas & Statistik Pengerjaan -->
+            <div class="p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-50 border-b border-slate-200">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200">
+                    <div class="text-xs text-slate-500">Nama Peserta</div>
+                    <div id="res-name" class="font-bold text-slate-900 mt-0.5 truncate">-</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200">
+                    <div class="text-xs text-slate-500">Kelas / No. Absen</div>
+                    <div id="res-class-absen" class="font-bold text-slate-900 mt-0.5">-</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200">
+                    <div class="text-xs text-slate-500">Waktu Pengerjaan</div>
+                    <div id="res-time-spent" class="font-bold text-slate-900 mt-0.5">-</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200">
+                    <div class="text-xs text-slate-500">Status Uraian (5 Soal)</div>
+                    <div id="res-essay-status" class="font-bold text-nu-700 mt-0.5">-</div>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi (Cetak PDF & Ulangi) -->
+            <div class="p-6 flex flex-wrap items-center justify-between gap-4 no-print">
+                <p class="text-xs text-slate-500 max-w-lg">
+                    *Catatan: Nilai di atas adalah skor otomatis untuk <strong>Bagian A (Pilihan Ganda)</strong>. Untuk <strong>Bagian B (Uraian)</strong>, silakan cocokkan jawaban dengan kunci/rubrik penilaian guru di bawah ini.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="window.print()"
+                        class="px-5 py-2.5 rounded-xl bg-nu-700 hover:bg-nu-800 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        <span>Unduh Hasil (PDF / Cetak)</span>
+                    </button>
+                    <button onclick="confirmResetExam()"
+                        class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>Reset / Ulangi Ujian</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- REVIEW BAGIAN B: URAIAN & PEDOMAN PENSKORAN -->
+        <section class="mb-10">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-8 h-8 rounded-lg bg-gold-500 text-nu-950 font-bold flex items-center justify-center">B</div>
+                <h3 class="font-display text-xl font-bold text-slate-900">Review Bagian B: Soal Uraian & Pedoman Penskoran</h3>
+            </div>
+            <div id="review-essay-list" class="space-y-4">
+                <!-- Di-render via JS -->
+            </div>
+        </section>
+
+        <!-- REVIEW BAGIAN A: PILIHAN GANDA & PEMBAHASAN -->
+        <section>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-nu-700 text-white font-bold flex items-center justify-center">A</div>
+                    <h3 class="font-display text-xl font-bold text-slate-900">Review Bagian A: Pilihan Ganda (Nomor 1 - 40)</h3>
+                </div>
+                <!-- Filter Review PG -->
+                <div class="flex gap-2 no-print">
+                    <button onclick="filterPGReview('ALL')" id="filter-pg-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-nu-700 text-white">Semua (40)</button>
+                    <button onclick="filterPGReview('CORRECT')" id="filter-pg-correct" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600">Benar</button>
+                    <button onclick="filterPGReview('WRONG')" id="filter-pg-wrong" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600">Salah / Kosong</button>
+                </div>
+            </div>
+            <div id="review-pg-list" class="space-y-4">
+                <!-- Di-render via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-auto no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div>&copy; 2026 SMP NU Al Ma'ruf Kudus • Mata Pelajaran Seni Budaya (Seni Rupa) Kelas VIII</div>
+            <div>Disusun oleh: <strong class="text-slate-700">Vania Febianti, S.Pd., M.Pd</strong></div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC & BANK SOAL LENGKAP ==================== -->
+    <script>
+        /**
+         * BANK SOAL ASAS GASAL SENI RUPA KELAS VIII (FASE D)
+         * 100% Sesuai Kisi-Kisi SMP NU Al Ma'ruf Kudus TA 2026/2027
+         * Penyusun: Vania Febianti, S.Pd., M.Pd
+         */
+        const QUESTIONS_PG = [
+            {
+                number: 1,
+                topic: "Seni Rupa di Sekitar Kita",
+                question: "Unsur-unsur seni rupa sebenarnya sangat dekat dan dapat kita temukan wujudnya dalam kehidupan sehari-hari di lingkungan sekitar. Contoh wujud unsur garis, warna, dan tekstur yang tepat di lingkungan sekitar adalah ....",
+                options: [
+                    "Suara kicauan burung, aroma bunga melati, dan angin sepoi-sepoi",
+                    "Susunan jeruji pagar besi rumah, kelopak bunga mawar merah, dan permukaan kulit batang pohon",
+                    "Rasa manis buah mangga, dinginnya air sungai, dan hangatnya sinar matahari",
+                    "Gerakan tarian tradisional, irama musik gamelan, dan dialog drama"
+                ],
+                correct: 1,
+                explanation: "Wujud unsur seni rupa bersifat visual dan dapat diraba, seperti jeruji pagar rumah (unsur garis), warna merah bunga mawar (unsur warna), dan permukaan kulit pohon (unsur tekstur)."
+            },
+            {
+                number: 2,
+                topic: "Seni Rupa - Titik",
+                question: "Ketika mengamati tumbuhan di sekitar seperti bintik-bintik pada kelopak bunga anggrek atau biji-biji kecil pada permukaan buah stroberi, seorang perupa dapat memanfaatkannya sebagai inspirasi untuk menciptakan ....",
+                options: [
+                    "Pola atau motif dekoratif serta kesan ritme/irama pada karya seni rupa",
+                    "Kerangka patung figuratif yang terbuat dari kawat besi yang kuat",
+                    "Ukuran skala perbandingan tinggi bangunan pada gambar arsitektur",
+                    "Efek perspektif satu titik hilang pada gambar pemandangan jalan raya"
+                ],
+                correct: 0,
+                explanation: "Unsur titik-titik alami pada tumbuhan (seperti bintik kelopak anggrek atau biji stroberi) sangat kaya untuk dikembangkan menjadi motif hias/dekoratif yang berirama (ritmis)."
+            },
+            {
+                number: 3,
+                topic: "Inspirasi Berkarya - Tumbuhan",
+                question: "Tumbuhan di lingkungan sekitar sering dijadikan sumber inspirasi utama dalam penciptaan karya seni rupa karena ....",
+                options: [
+                    "Tumbuhan merupakan satu-satunya objek yang boleh digambar dalam aturan seni rupa",
+                    "Tumbuhan tidak memerlukan teknik khusus saat digambar oleh pemula",
+                    "Tumbuhan memiliki keragaman bentuk, garis, warna, dan tekstur yang indah, harmonis, serta mudah diamati langsung",
+                    "Tumbuhan memiliki bentuk yang selalu sama dan simetris di seluruh bagiannya"
+                ],
+                correct: 2,
+                explanation: "Tumbuhan kaya akan variasi bentuk daun, kelopak bunga, alur batang, warna-warni alami, dan tekstur yang harmonis serta mudah dijumpai di lingkungan sekitar untuk diamati langsung."
+            },
+            {
+                number: 4,
+                topic: "Unsur Seni Rupa - Garis",
+                question: "Perhatikan pola tulang atau urat daun pada berbagai jenis tumbuhan seperti daun mangga, daun pisang, dan daun sirih. Pola urat daun tersebut merupakan contoh nyata penerapan unsur seni rupa berupa ....",
+                options: [
+                    "Garis menyirip, garis sejajar, dan garis lengkung",
+                    "Bidang geometris kubistis dan silindris",
+                    "Warna komplementer dan warna analogus",
+                    "Ruang negatif dan ruang positif tiga dimensi"
+                ],
+                correct: 0,
+                explanation: "Tulang daun mangga membentuk garis menyirip, daun pisang membentuk garis sejajar, dan daun sirih membentuk garis lengkung."
+            },
+            {
+                number: 5,
+                topic: "Unsur Seni Rupa - Bentuk",
+                question: "Sebuah ilustrasi menampilkan pohon kelapa dengan batang yang tumbuh memanjang ke atas dan pelepah daun yang menyebar di bagian puncaknya. Kesan unsur bentuk yang ditimbulkan dari visual pohon kelapa tersebut adalah ....",
+                options: [
+                    "Kesan berat, kaku, dan tertekan ke bawah",
+                    "Kesan tinggi, menjulang, serta dinamis dan luwes",
+                    "Kesan pendek, melebar, dan statis",
+                    "Kesan tertutup, gelap, dan menyeramkan"
+                ],
+                correct: 1,
+                explanation: "Batang pohon kelapa yang vertikal memanjang memberi kesan tinggi menjulang, sementara helaian daun yang melengkung menyebar memberi kesan luwes dan dinamis."
+            },
+            {
+                number: 6,
+                topic: "Unsur Seni Rupa - Gelap Terang",
+                question: "Apabila sinar matahari mengenai sehelai daun dari arah kanan atas, maka bagian permukaan daun yang memiliki nilai gelap paling pekat terletak pada ....",
+                options: [
+                    "Bagian ujung kanan atas daun yang langsung menghadap sinar matahari",
+                    "Bagian tengah daun yang datar dan terkena pantulan cahaya",
+                    "Bagian sisi kiri bawah atau balik daun yang membelakangi dan terhalang dari arah datangnya cahaya",
+                    "Seluruh bagian tulang daun yang berada di permukaan atas"
+                ],
+                correct: 2,
+                explanation: "Prinsip gelap terang (value) menentukan bahwa area yang membelakangi atau terhalang dari sumber cahaya akan menerima sedikit cahaya sehingga tampak paling gelap."
+            },
+            {
+                number: 7,
+                topic: "Unsur Seni Rupa - Tekstur Nyata",
+                question: "Pengertian yang paling tepat mengenai tekstur nyata pada sebuah karya seni rupa adalah ....",
+                options: [
+                    "Nilai raba permukaan suatu benda yang terlihat kasar pada gambar, tetapi terasa halus saat disentuh tangan",
+                    "Nilai raba permukaan suatu benda yang keadaan visual dan saat diraba dengan indra peraba terasa sama",
+                    "Kesan gelap terang yang dibuat menggunakan pensil warna di atas kertas gambar yang licin",
+                    "Perpaduan dua warna primer yang menghasilkan kesan permukaan benda tampak berkilau"
+                ],
+                correct: 1,
+                explanation: "Tekstur nyata adalah kondisi permukaan karya yang nilai penglihatan dan nilai rabaannya sama (misalnya tampak kasar dan ketika diraba memang terasa kasar)."
+            },
+            {
+                number: 8,
+                topic: "Unsur Seni Rupa - Tekstur Semu",
+                question: "Seorang siswa ingin menggambar batang pohon yang tampak kasar dan berurat di atas kertas gambar yang permukaannya halus dan rata. Teknik menggambar yang paling tepat digunakan untuk mewujudkan tekstur semu tersebut adalah ....",
+                options: [
+                    "Teknik blok warna merata dengan cat air tanpa gradasi",
+                    "Teknik arsir, pointilis, atau dusel yang mengikuti alur urat kayu",
+                    "Teknik cetak tinggi menggunakan potongan pelepah pisang",
+                    "Teknik menempelkan potongan kulit kayu asli di atas kertas"
+                ],
+                correct: 1,
+                explanation: "Tekstur semu diciptakan melalui teknik menggambar seperti arsir, pointilis, atau dusel sehingga permukaan tampak bertekstur secara visual meskipun kertas tetap rata."
+            },
+            {
+                number: 9,
+                topic: "Unsur Seni Rupa - Warna Primer",
+                question: "Dalam teori warna seni rupa, warna kuning diklasifikasikan ke dalam kelompok warna dasar (primer) bersama dengan warna ....",
+                options: [
+                    "Hijau dan Ungu",
+                    "Oranye dan Cokelat",
+                    "Merah dan Biru",
+                    "Hitam dan Putih"
+                ],
+                correct: 2,
+                explanation: "Warna primer (warna pokok/dasar) yang tidak dapat diperoleh dari campuran warna lain terdiri dari tiga warna, yaitu Merah, Kuning, dan Biru."
+            },
+            {
+                number: 10,
+                topic: "Teknik Pointilis - Gelap Terang",
+                illustration: `
+                    <svg viewBox="0 0 360 140" class="w-full max-w-sm bg-white rounded-xl border border-slate-200 p-2">
+                        <!-- Kotak A: Titik Rapat -->
+                        <rect x="20" y="15" width="130" height="90" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+                        <g fill="#0f172a">
+                            <circle cx="35" cy="30" r="2.2"/><circle cx="43" cy="32" r="2.2"/><circle cx="51" cy="29" r="2.2"/><circle cx="59" cy="31" r="2.2"/><circle cx="67" cy="30" r="2.2"/><circle cx="75" cy="32" r="2.2"/><circle cx="83" cy="29" r="2.2"/><circle cx="91" cy="31" r="2.2"/><circle cx="99" cy="30" r="2.2"/><circle cx="107" cy="32" r="2.2"/><circle cx="115" cy="29" r="2.2"/><circle cx="123" cy="31" r="2.2"/><circle cx="131" cy="30" r="2.2"/>
+                            <circle cx="38" cy="40" r="2.2"/><circle cx="46" cy="39" r="2.2"/><circle cx="54" cy="41" r="2.2"/><circle cx="62" cy="39" r="2.2"/><circle cx="70" cy="41" r="2.2"/><circle cx="78" cy="39" r="2.2"/><circle cx="86" cy="41" r="2.2"/><circle cx="94" cy="39" r="2.2"/><circle cx="102" cy="41" r="2.2"/><circle cx="110" cy="39" r="2.2"/><circle cx="118" cy="41" r="2.2"/><circle cx="126" cy="39" r="2.2"/><circle cx="134" cy="41" r="2.2"/>
+                            <circle cx="35" cy="50" r="2.2"/><circle cx="43" cy="51" r="2.2"/><circle cx="51" cy="49" r="2.2"/><circle cx="59" cy="51" r="2.2"/><circle cx="67" cy="49" r="2.2"/><circle cx="75" cy="51" r="2.2"/><circle cx="83" cy="49" r="2.2"/><circle cx="91" cy="51" r="2.2"/><circle cx="99" cy="49" r="2.2"/><circle cx="107" cy="51" r="2.2"/><circle cx="115" cy="49" r="2.2"/><circle cx="123" cy="51" r="2.2"/><circle cx="131" cy="49" r="2.2"/>
+                            <circle cx="38" cy="60" r="2.2"/><circle cx="46" cy="59" r="2.2"/><circle cx="54" cy="61" r="2.2"/><circle cx="62" cy="59" r="2.2"/><circle cx="70" cy="61" r="2.2"/><circle cx="78" cy="59" r="2.2"/><circle cx="86" cy="61" r="2.2"/><circle cx="94" cy="59" r="2.2"/><circle cx="102" cy="61" r="2.2"/><circle cx="110" cy="59" r="2.2"/><circle cx="118" cy="61" r="2.2"/><circle cx="126" cy="59" r="2.2"/><circle cx="134" cy="61" r="2.2"/>
+                            <circle cx="35" cy="70" r="2.2"/><circle cx="43" cy="71" r="2.2"/><circle cx="51" cy="69" r="2.2"/><circle cx="59" cy="71" r="2.2"/><circle cx="67" cy="69" r="2.2"/><circle cx="75" cy="71" r="2.2"/><circle cx="83" cy="69" r="2.2"/><circle cx="91" cy="71" r="2.2"/><circle cx="99" cy="69" r="2.2"/><circle cx="107" cy="71" r="2.2"/><circle cx="115" cy="69" r="2.2"/><circle cx="123" cy="71" r="2.2"/><circle cx="131" cy="69" r="2.2"/>
+                            <circle cx="38" cy="80" r="2.2"/><circle cx="46" cy="79" r="2.2"/><circle cx="54" cy="81" r="2.2"/><circle cx="62" cy="79" r="2.2"/><circle cx="70" cy="81" r="2.2"/><circle cx="78" cy="79" r="2.2"/><circle cx="86" cy="81" r="2.2"/><circle cx="94" cy="79" r="2.2"/><circle cx="102" cy="81" r="2.2"/><circle cx="110" cy="79" r="2.2"/><circle cx="118" cy="81" r="2.2"/><circle cx="126" cy="79" r="2.2"/><circle cx="134" cy="81" r="2.2"/>
+                            <circle cx="35" cy="90" r="2.2"/><circle cx="43" cy="91" r="2.2"/><circle cx="51" cy="89" r="2.2"/><circle cx="59" cy="91" r="2.2"/><circle cx="67" cy="89" r="2.2"/><circle cx="75" cy="91" r="2.2"/><circle cx="83" cy="89" r="2.2"/><circle cx="91" cy="91" r="2.2"/><circle cx="99" cy="89" r="2.2"/><circle cx="107" cy="91" r="2.2"/><circle cx="115" cy="89" r="2.2"/><circle cx="123" cy="91" r="2.2"/><circle cx="131" cy="89" r="2.2"/>
+                        </g>
+                        <text x="85" y="124" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Bidang A (Rapat)</text>
+
+                        <!-- Kotak B: Titik Renggang -->
+                        <rect x="210" y="15" width="130" height="90" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+                        <g fill="#0f172a">
+                            <circle cx="235" cy="35" r="2"/><circle cx="275" cy="32" r="2"/><circle cx="315" cy="38" r="2"/>
+                            <circle cx="250" cy="60" r="2"/><circle cx="295" cy="58" r="2"/>
+                            <circle cx="230" cy="85" r="2"/><circle cx="272" cy="88" r="2"/><circle cx="318" cy="82" r="2"/>
+                        </g>
+                        <text x="275" y="124" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Bidang B (Renggang)</text>
+                    </svg>
+                `,
+                illustrationCaption: "Perbandingan kerapatan titik pada teknik pointilis (Bidang A vs Bidang B)",
+                question: "Perhatikan ilustrasi teknik pointilis pada gambar di atas. Analisis kesan gelap terang yang dihasilkan dari perbedaan kerapatan peletakan titik-titik antara Bidang A dan Bidang B adalah ....",
+                options: [
+                    "Bidang A menghasilkan kesan gelap (bayangan), sedangkan Bidang B menghasilkan kesan terang",
+                    "Bidang A menghasilkan kesan terang bercahaya, sedangkan Bidang B menghasilkan kesan sangat gelap",
+                    "Bidang A dan Bidang B menghasilkan kesan warna yang sama rata karena ukuran titiknya sama",
+                    "Bidang B menghasilkan kesan volume lebih berat dibandingkan Bidang A"
+                ],
+                correct: 0,
+                explanation: "Dalam teknik pointilis, semakin rapat titik-titik yang diletakkan (Bidang A) maka permukaan tampak semakin gelap, sedangkan semakin renggang titiknya (Bidang B) maka semakin terang."
+            },
+            {
+                number: 11,
+                topic: "Menggambar Ekspresi Wajah",
+                question: "Ketika menggambar ilustrasi tokoh dengan ekspresi wajah sedang marah, ciri-ciri anatomi bagian wajah yang paling tepat digambarkan adalah ....",
+                options: [
+                    "Alis melengkung naik ke atas, mata berbinar lebar, dan sudut bibir tertarik ke atas",
+                    "Alis menukik tajam ke arah tengah/dalam, dahi berkerut, mata melotot/menyipit tajam, dan mulut mengatup tegang",
+                    "Ujung alis bagian luar turun melengkung ke bawah, kelopak mata sayu, dan sudut bibir melengkung ke bawah",
+                    "Alis datar sejajar, mata terpejam tenang, dan bibir tersenyum tipis"
+                ],
+                correct: 1,
+                explanation: "Ekspresi marah ditandai dengan alis yang menukik tajam ke dalam (mendekati pangkal hidung), kerutan di antara alis, tatapan mata tajam, serta bibir yang terkatup rapat atau terbuka geram."
+            },
+            {
+                number: 12,
+                topic: "Jenis Gambar Ilustrasi - Komik",
+                illustration: `
+                    <svg viewBox="0 0 380 150" class="w-full max-w-md bg-white rounded-xl border border-slate-300 p-2">
+                        <!-- Panel 1 -->
+                        <rect x="12" y="12" width="168" height="126" rx="6" fill="#ecfdf5" stroke="#0f172a" stroke-width="2.5"/>
+                        <circle cx="65" cy="95" r="22" fill="#fde68a" stroke="#0f172a" stroke-width="2"/>
+                        <circle cx="58" cy="90" r="2.5" fill="#0f172a"/><circle cx="72" cy="90" r="2.5" fill="#0f172a"/>
+                        <path d="M58 102 Q65 108 72 102" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Balon kata 1 -->
+                        <path d="M88 26 H166 A8 8 0 0 1 174 34 V62 A8 8 0 0 1 166 70 H112 L94 82 L100 70 H88 A8 8 0 0 1 80 62 V34 A8 8 0 0 1 88 26 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                        <text x="127" y="45" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">Ayo buang sampah</text>
+                        <text x="127" y="58" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">pada tempatnya!</text>
+
+                        <!-- Panel 2 -->
+                        <rect x="196" y="12" width="172" height="126" rx="6" fill="#fef3c7" stroke="#0f172a" stroke-width="2.5"/>
+                        <circle cx="250" cy="95" r="22" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
+                        <circle cx="243" cy="90" r="2.5" fill="#0f172a"/><circle cx="257" cy="90" r="2.5" fill="#0f172a"/>
+                        <path d="M242 101 Q250 109 258 101" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Balon kata 2 -->
+                        <path d="M276 26 H354 A8 8 0 0 1 362 34 V62 A8 8 0 0 1 354 70 H300 L282 82 L288 70 H276 A8 8 0 0 1 268 62 V34 A8 8 0 0 1 276 26 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+                        <text x="315" y="45" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">Siap! Agar sekolah</text>
+                        <text x="315" y="58" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">kita tetap bersih.</text>
+                    </svg>
+                `,
+                illustrationCaption: "Contoh karya gambar ilustrasi dengan panel berurutan dan balon kata",
+                question: "Berdasarkan ilustrasi gambar di atas yang tersusun atas kotak-kotak panel berurutan serta dilengkapi dengan tokoh karakter dan balon kata percakapan, jenis karya ilustrasi tersebut dinamakan ....",
+                options: [
+                    "Karikatur",
+                    "Vignette",
+                    "Komik",
+                    "Poster Niaga"
+                ],
+                correct: 2,
+                explanation: "Komik adalah media komunikasi visual berbentuk cerita bergambar yang disusun dalam panel-panel berurutan dan dilengkapi balon kata (speech bubble) untuk menyampaikan dialog atau narasi."
+            },
+            {
+                number: 13,
+                topic: "Fungsi Stiker Ekspresi Wajah",
+                question: "Dalam percakapan digital sehari-hari, banyak orang menggunakan stiker bergambar ekspresi wajah. Fungsi utama ekspresi wajah pada stiker sebagai media komunikasi nonverbal adalah ....",
+                options: [
+                    "Menggantikan seluruh fungsi bahasa tulis formal dalam surat resmi sekolah",
+                    "Menyampaikan emosi, perasaan, atau suasana hati pengirim pesan secara cepat dan ekspresif tanpa kata-kata panjang",
+                    "Menghabiskan ruang penyimpanan pada perangkat telepon pintar",
+                    "Mempersulit penerima pesan dalam memahami maksud kalimat yang dikirimkan"
+                ],
+                correct: 1,
+                explanation: "Stiker ekspresi wajah berfungsi sebagai komunikasi nonverbal visual yang memperkuat atau mewakili emosi, reaksi, dan suasana hati pengirim pesan secara instan."
+            },
+            {
+                number: 14,
+                topic: "Merancang Stiker Ekspresi Wajah",
+                question: "Saat merancang stiker ekspresi wajah karakter sederhana, bentuk garis lengkung ke atas pada bagian bibir (membentuk huruf U) umumnya merepresentasikan emosi ....",
+                options: [
+                    "Sedih atau kecewa",
+                    "Terkejut atau ketakutan",
+                    "Senang, bahagia, atau gembira",
+                    "Marah atau kesal"
+                ],
+                correct: 2,
+                explanation: "Garis bibir yang melengkung ke atas merupakan simbol visual universal yang menggambarkan senyuman, kegembiraan, dan perasaan bahagia."
+            },
+            {
+                number: 15,
+                topic: "Anatomi Ekspresi Wajah - Alis",
+                illustration: `
+                    <svg viewBox="0 0 180 150" class="w-full max-w-[200px] bg-amber-50/60 rounded-xl border border-slate-200 p-2">
+                        <!-- Wajah -->
+                        <circle cx="90" cy="78" r="52" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/>
+                        <!-- Alis Sedih (ujung dalam naik, ujung luar turun) -->
+                        <path d="M55 62 Q70 52 80 55" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M125 62 Q110 52 100 55" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- Mata -->
+                        <circle cx="70" cy="73" r="4.5" fill="#1e293b"/>
+                        <circle cx="110" cy="73" r="4.5" fill="#1e293b"/>
+                        <!-- Air mata kecil -->
+                        <path d="M62 82 Q59 89 62 92 Q65 89 62 82 Z" fill="#38bdf8"/>
+                        <!-- Mulut melengkung ke bawah -->
+                        <path d="M74 105 Q90 92 106 105" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                `,
+                illustrationCaption: "Ilustrasi anatomi ekspresi wajah karakter",
+                question: "Perhatikan ilustrasi ekspresi wajah karakter pada gambar di atas. Ciri bentuk alis yang tepat untuk menggambarkan ekspresi sedih pada ilustrasi tersebut adalah ....",
+                options: [
+                    "Ujung alis bagian dalam (tengah) terangkat ke atas dan bagian luar melengkung menurun ke bawah",
+                    "Kedua alis menukik tajam ke bawah hingga hampir menyatu di pangkal hidung",
+                    "Kedua alis terangkat sangat tinggi membentuk setengah lingkaran sempurna",
+                    "Kedua alis berbentuk garis lurus mendatar tanpa lengkungan"
+                ],
+                correct: 0,
+                explanation: "Pada ekspresi sedih, otot dahi menarik ujung alis bagian dalam ke atas sementara ujung alis bagian luar menurun ke bawah, diikuti sudut mulut yang melengkung ke bawah."
+            },
+            {
+                number: 16,
+                topic: "Karya Seni Rupa Naratif - Komik Strip",
+                question: "Jika dibandingkan dengan komik buku (novel grafis) yang memiliki puluhan hingga ratusan halaman, ciri khas utama dari karya seni rupa naratif berupa komik strip adalah ....",
+                options: [
+                    "Tidak memiliki tokoh karakter maupun alur cerita sama sekali",
+                    "Terdiri atas beberapa panel singkat (umumnya 3–6 panel) dengan alur cerita padat dan langsung menuju inti atau humor",
+                    "Hanya boleh dicetak menggunakan warna hitam putih tanpa dialog",
+                    "Selalu dibuat dalam bentuk patung tiga dimensi di ruang terbuka"
+                ],
+                correct: 1,
+                explanation: "Komik strip adalah komik pendek yang biasanya terdiri dari 3 hingga 6 panel dalam satu baris/halaman, menyajikan cerita singkat, padat, dan langsung pada inti pesan atau kelucuan."
+            },
+            {
+                number: 17,
+                topic: "Fungsi Seni Rupa Dua Dimensi",
+                question: "Sebuah komik strip bertema kelestarian lingkungan yang dipasang di majalah dinding (mading) sekolah menampilkan ajakan memilah sampah organik dan anorganik. Dalam hal ini, karya seni rupa dua dimensi tersebut menjalankan fungsi sebagai ....",
+                options: [
+                    "Media edukasi dan penyampai pesan moral kepada masyarakat/siswa",
+                    "Benda pakai terapan untuk menyimpan barang-barang sekolah",
+                    "Sarana ritual upacara adat tradisional daerah",
+                    "Alat ukur teknis dalam pembangunan gedung sekolah"
+                ],
+                correct: 0,
+                explanation: "Seni rupa dua dimensi seperti komik strip edukatif memiliki fungsi sosial/edukasi untuk menyampaikan informasi, ajakan positif, dan pesan moral secara menarik dan mudah dipahami."
+            },
+            {
+                number: 18,
+                topic: "Seni Patung - Teknik Modelling",
+                question: "Dalam pembuatan karya seni patung berbahan lunak, pengertian yang tepat mengenai teknik modelling adalah ....",
+                options: [
+                    "Teknik mengurangi bagian bahan keras seperti batu atau kayu menggunakan pahat dan palu",
+                    "Teknik membuat patung dengan cara membentuk, menambah, dan mengurangi bahan lunak secara bertahap menggunakan tangan atau alat bantu",
+                    "Teknik menuangkan bahan cair seperti logam atau gips ke dalam cetakan tertentu",
+                    "Teknik menyambungkan potongan-potongan logam menggunakan alat las listrik"
+                ],
+                correct: 1,
+                explanation: "Teknik modelling adalah teknik mematung dengan cara memijat, membentuk, menambah, dan mengurangi bahan yang bersifat plastis/lunak hingga terbentuk wujud patung yang diinginkan."
+            },
+            {
+                number: 19,
+                topic: "Struktur Patung - Armature",
+                question: "Saat membuat patung figur manusia berukuran cukup tinggi menggunakan tanah liat, patung sering kali mudah melengkung atau roboh karena berat bahan. Solusi teknis yang paling tepat untuk mengatasi masalah tersebut adalah ....",
+                options: [
+                    "Menambahkan air sebanyak-banyaknya pada tanah liat agar lebih encer",
+                    "Membuat kerangka dalam (armature) dari kawat, besi, atau kayu yang kokoh sebagai penopang utama beban tanah liat",
+                    "Mengecat permukaan tanah liat sebelum bentuk patung selesai dibuat",
+                    "Membuat bagian kepala patung jauh lebih besar daripada bagian kakinya"
+                ],
+                correct: 1,
+                explanation: "Armature adalah kerangka dalam (biasanya dari kawat atau kayu) yang berfungsi menopang struktur dan berat bahan lunak seperti tanah liat agar patung berdiri kokoh dan tidak roboh."
+            },
+            {
+                number: 20,
+                topic: "Diorama - Bahan dan Tekstur",
+                question: "Kelompok siswa kelas VIII sedang membuat diorama ekosistem hutan tropis. Untuk menciptakan tekstur kulit batang pohon yang tampak kasar dan alami pada miniatur pohon di diorama tersebut, bahan pelapis yang paling tepat digunakan adalah ....",
+                options: [
+                    "Plastik mika bening yang licin dan mengilap",
+                    "Kertas HVS putih yang disetrika hingga rata",
+                    "Bubur kertas (paper mache) yang dibentuk bergerigi atau kertas kraft yang diremas dan diwarnai",
+                    "Kaca cermin yang dipotong berbentuk persegi panjang"
+                ],
+                correct: 2,
+                explanation: "Bubur kertas (paper mache) yang dibentuk beralur atau kertas kraft/koran yang diremas dapat menghasilkan tekstur kasar menyerupai kulit batang pohon secara realistis pada diorama."
+            },
+            {
+                number: 21,
+                topic: "Patung Modelling - Bahan Daur Ulang",
+                question: "Penggunaan bahan daur ulang seperti kertas koran bekas dan kardus bekas yang diolah menjadi bubur kertas dalam pembuatan patung teknik modelling memiliki kelebihan utama, yaitu ....",
+                options: [
+                    "Harganya sangat mahal dan sulit ditemukan di lingkungan sekolah",
+                    "Ramah lingkungan karena mengurangi limbah, biaya ekonomis, mudah didapat, serta ringan saat dibentuk",
+                    "Memerlukan mesin pelebur bersuhu ribuan derajat untuk membentuknya",
+                    "Hasil patung menjadi sangat berat seperti batu marmer asli"
+                ],
+                correct: 1,
+                explanation: "Bahan daur ulang kertas/kardus bekas sangat ekonomis, mudah diperoleh, ringan, serta mendukung pelestarian lingkungan dengan memanfaatkan limbah menjadi karya seni."
+            },
+            {
+                number: 22,
+                topic: "Konsep Dasar Seni Patung",
+                question: "Berdasarkan dimensi wujudnya, karya seni rupa patung termasuk ke dalam jenis karya seni rupa ....",
+                options: [
+                    "Satu dimensi, karena hanya memiliki unsur titik dan garis",
+                    "Dua dimensi, karena hanya memiliki ukuran panjang dan lebar",
+                    "Tiga dimensi, karena memiliki ukuran panjang, lebar, tinggi/volume, serta dapat dinikmati dari berbagai arah pandang",
+                    "Empat dimensi, karena selalu bergerak menggunakan mesin otomatis"
+                ],
+                correct: 2,
+                explanation: "Patung adalah karya seni rupa tiga dimensi (3D) yang menempati ruang, memiliki massa/volume, dan dapat diamati dari segala arah (depan, samping, belakang)."
+            },
+            {
+                number: 23,
+                topic: "Bahan Patung Teknik Modelling",
+                question: "Berikut ini yang merupakan kelompok jenis bahan lunak yang umum digunakan dalam pembuatan karya patung dengan teknik modelling adalah ....",
+                options: [
+                    "Batu andesit, kayu jati, dan logam perunggu",
+                    "Tanah liat, plastisin, lilin malam, dan bubur kertas",
+                    "Kaca, besi baja, dan batu marmer",
+                    "Bambu petung, rotan, dan batu kali"
+                ],
+                correct: 1,
+                explanation: "Tanah liat, plastisin, lilin malam, dan bubur kertas memiliki sifat plastis dan lunak sehingga sangat ideal dibentuk menggunakan teknik modelling."
+            },
+            {
+                number: 24,
+                topic: "Kelebihan Teknik Modelling",
+                question: "Salah satu kelebihan utama teknik modelling dibandingkan teknik pahat dalam proses pembuatan karya patung adalah ....",
+                options: [
+                    "Jika terjadi kesalahan bentuk, bahan dapat dengan mudah ditambah, dikurangi, dan diperbaiki kembali karena bersifat plastis",
+                    "Bahan yang digunakan tidak akan pernah berubah bentuk selamanya meskipun ditekan kuat",
+                    "Tidak membutuhkan keterampilan tangan maupun pengamatan objek sama sekali",
+                    "Selalu menghasilkan permukaan yang tajam seperti potongan kaca"
+                ],
+                correct: 0,
+                explanation: "Karena menggunakan bahan lunak yang bersifat plastis, teknik modelling sangat fleksibel: seniman dapat menambah atau mengurangi bagian tertentu jika terjadi kesalahan proporsi."
+            },
+            {
+                number: 25,
+                topic: "Objek Patung Teknik Modelling",
+                question: "Teknik modelling memungkinkan perupa untuk mewujudkan beragam objek figuratif dari alam sekitar ke dalam bentuk tiga dimensi, di antaranya adalah objek ....",
+                options: [
+                    "Gelombang suara, aroma parfum, dan suhu udara",
+                    "Figur hewan, manusia, dan berbagai jenis tumbuhan",
+                    "Cahaya pelangi, bayangan awan, dan angin topan",
+                    "Rumus matematika, notasi balok musik, dan kode digital"
+                ],
+                correct: 1,
+                explanation: "Objek figuratif dalam seni patung modelling mencakup bentuk-bentuk nyata yang ada di alam seperti figur manusia, hewan, dan tumbuhan."
+            },
+            {
+                number: 26,
+                topic: "Membuat Patung Tema Tanaman",
+                question: "Saat membuat karya patung bertema tanaman dengan bentuk bunga mawar atau teratai, aspek visual utama yang perlu diperhatikan agar patung tampak indah dan menyerupai aslinya adalah ....",
+                options: [
+                    "Proporsi ukuran antara kelopak, tangkai, dan daun, serta detail lekukan susunan kelopaknya",
+                    "Membuat ukuran tangkai sepuluh kali lebih besar daripada kelopak bunganya",
+                    "Menghilangkan seluruh detail daun agar patung terlihat seperti bola polos",
+                    "Menggunakan satu warna hitam pekat untuk seluruh bagian bunga dan daun"
+                ],
+                correct: 0,
+                explanation: "Keindahan patung bunga sangat ditentukan oleh ketepatan proporsi (perbandingan ukuran tangkai, daun, dan kelopak) serta kehalusan detail lekukan kelopak."
+            },
+            {
+                number: 27,
+                topic: "Contoh Patung Tema Tanaman",
+                question: "Manakah di bawah ini yang merupakan contoh karya patung modelling yang mengusung tema tanaman?",
+                options: [
+                    "Patung miniatur kaktus dalam pot, patung bunga teratai mekar, dan patung pohon beringin",
+                    "Patung figur pahlawan berkuda dan patung penari tradisional",
+                    "Patung miniatur mobil balap dan pesawat terbang",
+                    "Patung hewan komodo dan burung garuda"
+                ],
+                correct: 0,
+                explanation: "Patung kaktus dalam pot, bunga teratai, dan pohon beringin merupakan contoh karya patung yang menjadikan flora/tanaman sebagai tema utamanya."
+            },
+            {
+                number: 28,
+                topic: "Teknik Modelling - Handbuilding",
+                question: "Ciri khas utama dari teknik handbuilding dalam pembuatan patung berbahan lunak seperti tanah liat atau plastisin adalah ....",
+                options: [
+                    "Pembentukan karya dilakukan secara langsung menggunakan jari-jari dan telapak tangan tanpa alat cetak atau mesin putar",
+                    "Proses pembentukan sepenuhnya dikerjakan oleh mesin pencetak otomatis di pabrik",
+                    "Bahan tanah liat harus dicairkan terlebih dahulu lalu dituangkan ke dalam cetakan gips",
+                    "Menggunakan gergaji mesin untuk memotong balok kayu keras"
+                ],
+                correct: 0,
+                explanation: "Handbuilding (pembentukan tangan langsung) bercirikan proses memijat, menekan, dan membentuk bahan lunak secara manual dengan tangan perupa."
+            },
+            {
+                number: 29,
+                topic: "Teknik Modelling - Slab Building",
+                question: "Dalam pembuatan patung modelling, teknik lempengan (slab building) bekerja dengan prinsip membentuk lembaran-lembaran bahan lunak pipih dengan ketebalan merata lalu menyambungkannya. Kelebihan teknik ini adalah ....",
+                options: [
+                    "Sangat efektif untuk membentuk bidang datar, bentuk geometris, atau struktur patung berongga dengan rapi dan presisi",
+                    "Hanya dapat digunakan untuk membuat bentuk bola pejal yang kecil",
+                    "Tidak memerlukan penyambungan antarbagian bahan sama sekali",
+                    "Membuat bahan tanah liat menjadi cair seperti cat air"
+                ],
+                correct: 0,
+                explanation: "Teknik slab building (lempengan) memudahkan pembuatan struktur patung berbentuk bidang datar, sudut geometris, maupun bentuk berongga dengan ketebalan dinding yang seragam."
+            },
+            {
+                number: 30,
+                topic: "Prosedur Pembuatan Patung Tanaman",
+                question: "Sebelum memulai proses pembentukan patung bertema tanaman, langkah pertama yang sangat dianjurkan adalah melakukan pengamatan langsung terhadap objek tanaman. Tujuan utama tahap pengamatan ini adalah ....",
+                options: [
+                    "Menghitung jumlah seluruh sel mikroskopis di dalam daun",
+                    "Memahami detail bentuk, struktur bagian tanaman, proporsi, serta karakter permukaannya agar hasil patung akurat",
+                    "Mengganti tanaman asli dengan plastik agar tidak perlu disiram",
+                    "Mempersingkat waktu agar tidak perlu membuat sketsa rancangan"
+                ],
+                correct: 1,
+                explanation: "Pengamatan objek membantu perupa mengenali struktur anatomi tanaman (akar, batang, cabang, daun, bunga) dan proporsinya sehingga patung yang dibuat terlihat realistis dan proporsional."
+            },
+            {
+                number: 31,
+                topic: "Konstruksi Patung Pohon",
+                question: "Agar karya patung berbentuk pohon dapat berdiri tegak dan mampu menopang beban cabang serta tajuk daun di bagian atasnya, prinsip konstruksi bagian batang yang tepat adalah ....",
+                options: [
+                    "Bagian pangkal bawah batang dibuat sangat tipis dan runcing seperti jarum",
+                    "Bagian pangkal atau bawah batang dibuat lebih besar, kokoh, serta memiliki alas/dudukan yang seimbang",
+                    "Cabang dan daun dibuat jauh lebih berat di salah satu sisi saja tanpa penyeimbang",
+                    "Batang pohon dibuat terpisah melayang tanpa menyentuh alas patung"
+                ],
+                correct: 1,
+                explanation: "Sesuai prinsip keseimbangan dan gravitasi, pangkal batang pohon harus dibuat lebih besar, kuat, dan menyatu dengan alas/dudukan yang stabil untuk menopang beban tajuk di atasnya."
+            },
+            {
+                number: 32,
+                topic: "Penyelesaian Akhir Patung Plastisin",
+                question: "Pada tahap penyelesaian akhir pembuatan patung bunga dari plastisin, terlihat beberapa bagian kelopak masih tampak bergelombang tidak beraturan dan kurang rapi. Langkah perbaikan yang paling tepat dilakukan adalah ....",
+                options: [
+                    "Membuang seluruh patung dan mengulang dari awal lagi",
+                    "Menghaluskan dan merapikan kembali permukaan kelopak secara perlahan menggunakan ujung jari atau alat butsir",
+                    "Merendam patung plastisin ke dalam air mendidih agar meleleh",
+                    "Memukul bagian kelopak menggunakan palu besi agar rata"
+                ],
+                correct: 1,
+                explanation: "Plastisin tetap lentur sehingga bagian yang kurang rapi pada tahap akhir dapat langsung dirapikan dan dihaluskan menggunakan ujung jari atau alat bantu butsir."
+            },
+            {
+                number: 33,
+                topic: "Teknik Pembuatan Diorama - Detailing",
+                question: "Dalam pembuatan karya diorama, teknik detailing dilakukan dengan cara ....",
+                options: [
+                    "Mengecat seluruh kotak diorama dengan satu warna polos tanpa hiasan",
+                    "Menambahkan ornamen dan rincian kecil seperti kerikil, rumput halus, tekstur retakan tanah, atau guratan daun agar suasana tampak hidup dan realistis",
+                    "Membuat ukuran kotak diorama sebesar ruangan kelas",
+                    "Menghilangkan semua figur tokoh dan tumbuhan dari dalam diorama"
+                ],
+                correct: 1,
+                explanation: "Detailing adalah pemberian sentuhan rincian kecil (bebatuan mini, tekstur tanah, dedaunan halus) untuk meningkatkan kesan realistis dan menghidupkan suasana dalam diorama."
+            },
+            {
+                number: 34,
+                topic: "Teknik Pembuatan Diorama - Layering",
+                question: "Untuk menghasilkan efek kedalaman ruang (perspektif) pada sebuah diorama sederhana di dalam kotak, teknik layering diterapkan dengan cara ....",
+                options: [
+                    "Menempelkan semua gambar pada satu bidang datar di bagian paling depan kotak",
+                    "Menyusun elemen latar depan (foreground), latar tengah (middleground), dan latar belakang (background) secara berlapis dan berjarak",
+                    "Menutup seluruh bagian depan diorama dengan kertas karton tebal",
+                    "Menggunakan satu warna gelap pada seluruh bagian dalam kotak"
+                ],
+                correct: 1,
+                explanation: "Layering menyusun objek secara berlapis dari depan ke belakang (foreground, middleground, background) sehingga mata menangkap ilusi jarak dan kedalaman ruang tiga dimensi."
+            },
+            {
+                number: 35,
+                topic: "Karakteristik Bahan Patung Modelling",
+                question: "Sifat utama yang wajib dimiliki oleh bahan-bahan yang digunakan dalam pembuatan patung dengan teknik modelling adalah ....",
+                options: [
+                    "Keras, kaku, dan mudah pecah jika terkena tekanan jari",
+                    "Lunak, lentur, plastis, dan mudah dibentuk dengan tekanan tangan",
+                    "Cair encer seperti air sehingga harus disimpan di dalam botol",
+                    "Tajam dan mudah berkarat apabila terkena udara lembap"
+                ],
+                correct: 1,
+                explanation: "Teknik modelling mengandalkan pembentukan langsung dengan tangan/butsir, sehingga bahannya harus bersifat lunak, plastis, dan mudah dibentuk."
+            },
+            {
+                number: 36,
+                topic: "Apresiasi Karya Seni Rupa",
+                question: "Ketika melihat hasil karya patung buatan teman sekelas yang bentuknya belum terlalu sempurna, sikap apresiatif dan konstruktif yang paling tepat ditunjukkan adalah ....",
+                options: [
+                    "Menertawakan kekurangan karya tersebut di depan teman-teman lainnya",
+                    "Memberikan pujian atas usaha dan kelebihan karyanya terlebih dahulu, lalu menyampaikan saran perbaikan dengan bahasa yang santun",
+                    "Merusak bagian patung yang dianggap kurang rapi tanpa izin pembuatnya",
+                    "Membanding-bandingkan karya teman tersebut dengan seniman profesional secara merendahkan"
+                ],
+                correct: 1,
+                explanation: "Apresiasi yang konstruktif menghargai proses kreatif teman dengan mengapresiasi kelebihan karyanya terlebih dahulu sebelum memberikan masukan perbaikan secara sopan dan membangun."
+            },
+            {
+                number: 37,
+                topic: "Fungsi Karya Seni Diorama",
+                question: "Fungsi utama karya seni rupa tiga dimensi berbentuk diorama dalam pembelajaran maupun pameran museum adalah ....",
+                options: [
+                    "Sebagai wadah untuk menyimpan peralatan tulis siswa",
+                    "Menggambarkan suasana alam, ekosistem, atau kronologi suatu peristiwa secara visual, miniatur, dan nyata agar mudah dipahami",
+                    "Menggantikan fungsi papan tulis sebagai media menghitung rumus",
+                    "Sebagai hiasan dinding datar dua dimensi yang tidak memiliki ruang"
+                ],
+                correct: 1,
+                explanation: "Diorama berfungsi menyajikan pemandangan miniatur tiga dimensi yang menggambarkan suatu peristiwa sejarah, cerita, atau suasana alam secara konkret dan mudah dipahami."
+            },
+            {
+                number: 38,
+                topic: "Eksplorasi Bahan Diorama",
+                question: "Dalam membuat diorama hutan, kamu ingin menambahkan tanaman rambat atau sulur yang melilit batang pohon secara alami. Bahan yang paling fleksibel dan tepat digunakan untuk merepresentasikan sulur tanaman rambat tersebut adalah ....",
+                options: [
+                    "Potongan kaca tebal dan batu kerikil",
+                    "Kawat tipis lentur yang dililit kertas krep atau benang hijau karena mudah ditekuk melingkar",
+                    "Papan tripleks tebal berukuran besar",
+                    "Balok gabus (styrofoam) kaku yang tidak bisa ditekuk"
+                ],
+                correct: 1,
+                explanation: "Kawat tipis lentur yang dibalut kertas krep atau benang hijau sangat fleksibel sehingga mudah ditekuk dan dililitkan menyerupai tanaman sulur/rambat pada pohon."
+            },
+            {
+                number: 39,
+                topic: "Bahan Pendukung Diorama",
+                question: "Untuk menciptakan visualisasi objek awan di langit bagian atas latar diorama agar tampak lembut, menggumpal, dan nyata, bahan pendukung yang paling tepat dipilih adalah ....",
+                options: [
+                    "Kapas putih yang diurai dan dibentuk menggumpal lembut",
+                    "Potongan seng logam berwarna perak",
+                    "Pasir pantai kasar yang ditempelkan rata",
+                    "Biji kacang hijau yang disusun berbaris"
+                ],
+                correct: 0,
+                explanation: "Kapas putih memiliki tekstur serat yang ringan, lembut, dan mudah dibentuk menggumpal sehingga sangat realistis untuk merepresentasikan awan pada diorama."
+            },
+            {
+                number: 40,
+                topic: "Karya Naratif - Roll Cerita Kanvas",
+                question: "Pada karya seni rupa naratif berbentuk roll cerita kanvas (gulungan cerita bergambar memanjang), unsur kesinambungan latar belakang sangat penting diperhatikan agar ....",
+                options: [
+                    "Setiap adegan terlihat terputus-putus dan membingungkan pembaca",
+                    "Alur kronologis cerita terasa mengalir secara utuh tanpa terputus melalui konsistensi garis cakrawala dan transisi suasana dari satu adegan ke adegan berikutnya",
+                    "Kanvas menjadi lebih berat sehingga sulit digulung kembali",
+                    "Tokoh utama dalam cerita tidak perlu digambar lagi pada bagian akhir"
+                ],
+                correct: 1,
+                explanation: "Roll cerita kanvas menyajikan narasi berkelanjutan dalam satu bidang panjang; menjaga kesinambungan garis cakrawala, transisi warna langit/suasana, dan elemen latar membuat alur cerita mengalir harmonis."
+            }
+        ];
+
+        const QUESTIONS_URAIAN = [
+            {
+                number: 1,
+                topic: "Inspirasi Berkarya - Tumbuhan",
+                question: "Jelaskan alasan mengapa tumbuhan di lingkungan sekitar sering dijadikan sumber inspirasi dalam membuat karya seni rupa!",
+                rubric: [
+                    "Tumbuhan memiliki keragaman unsur seni rupa yang sangat kaya (variasi bentuk daun/bunga, alur garis tulang daun, gradasi warna alami, dan beragam tekstur).",
+                    "Bentuk-bentuk tumbuhan di alam memiliki proporsi dan harmoni visual yang indah sehingga mudah dikembangkan menjadi motif dekoratif, ilustrasi, maupun patung.",
+                    "Tumbuhan sangat mudah dijumpai dan diamati secara langsung di lingkungan sekitar sekolah maupun rumah."
+                ],
+                maxScore: 20
+            },
+            {
+                number: 2,
+                topic: "Bahan Patung Teknik Modelling",
+                question: "Sebutkan 3 (tiga) jenis bahan lunak yang dapat digunakan untuk membuat patung dengan teknik modelling!",
+                rubric: [
+                    "Tanah liat (clay)",
+                    "Plastisin / lilin malam",
+                    "Bubur kertas (paper mache) atau sabun batangan / polymer clay (menyebutkan minimal 3 bahan lunak dengan tepat)."
+                ],
+                maxScore: 20
+            },
+            {
+                number: 3,
+                topic: "Menggambar Ekspresi Wajah",
+                question: "Jelaskan tujuan utama dari kegiatan menggambar ekspresi wajah!",
+                rubric: [
+                    "Untuk menyampaikan atau mengomunikasikan perasaan, emosi, dan suasana hati tokoh/karakter (seperti senang, sedih, marah, terkejut) secara visual kepada penikmat karya.",
+                    "Menghidupkan karakter dalam karya ilustrasi, komik, maupun stiker komunikasi sehingga pesan cerita lebih mudah dipahami dan dirasakan."
+                ],
+                maxScore: 20
+            },
+            {
+                number: 4,
+                topic: "Teknik Pembuatan Patung Modelling",
+                question: "Sebutkan 4 (empat) teknik yang digunakan dalam pembuatan patung modelling!",
+                rubric: [
+                    "1. Teknik Pijat (Pinching) / Handbuilding (pembentukan langsung dengan jari/tangan).",
+                    "2. Teknik Pilin (Coiling) (membentuk pilinan panjang seperti tali lalu menyusunnya).",
+                    "3. Teknik Lempengan (Slab Building) (membentuk lembaran pipih lalu menyambungkannya).",
+                    "4. Teknik Butsir (mengurangi dan menghaluskan detail permukaan bahan lunak menggunakan alat butsir)."
+                ],
+                maxScore: 20
+            },
+            {
+                number: 5,
+                topic: "Prosedur Teknik Modelling",
+                question: "Jelaskan bagaimana cara kerja teknik modelling dalam proses pembuatan karya patung!",
+                rubric: [
+                    "Cara kerja teknik modelling adalah membentuk karya patung tiga dimensi secara bertahap menggunakan bahan yang bersifat lunak/plastis (seperti tanah liat atau plastisin).",
+                    "Prosesnya dilakukan dengan cara memijat, menekan, menambah (menempelkan) bagian bahan sedikit demi sedikit, serta mengurangi dan menghaluskan bagian tertentu menggunakan tangan atau alat bantu butsir hingga terwujud bentuk patung yang diinginkan."
+                ],
+                maxScore: 20
+            }
+        ];
+
+        // ==================== STATE MANAGEMENT & STORAGE ====================
+        const STORAGE_KEY = 'cbt_asas_seni_rupa_viii_2026_v1';
+        const TOTAL_DURATION_SECONDS = 90 * 60; // 90 Menit
+
+        let appState = {
+            status: 'LOGIN', // 'LOGIN' | 'EXAM' | 'RESULT'
+            student: {
+                name: '',
+                kelas: '',
+                absen: ''
+            },
+            currentSection: 'PG', // 'PG' | 'URAIAN'
+            currentIndex: 0,      // 0..39 for PG, 0..4 for URAIAN
+            pgAnswers: {},        // { 0: 1, 1: 0, ... }
+            pgDoubts: {},         // { 0: true, ... }
+            essayAnswers: {},     // { 0: "teks...", ... }
+            essayDoubts: {},      // { 0: true, ... }
+            remainingSeconds: TOTAL_DURATION_SECONDS,
+            startTime: null,
+            endTime: null
+        };
+
+        let timerInterval = null;
+        let currentReviewFilter = 'ALL';
+
+        // ==================== INISIALISASI APLIKASI ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedState();
+        });
+
+        function loadSavedState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.status === 'EXAM' && parsed.student && parsed.student.name) {
+                    appState = parsed;
+                    const banner = document.getElementById('resume-banner');
+                    const info = document.getElementById('resume-info');
+                    const minsLeft = Math.ceil(appState.remainingSeconds / 60);
+                    info.textContent = `Atas nama ${appState.student.name} (${appState.student.kelas} / Absen ${appState.student.absen}) — Sisa waktu ±${minsLeft} menit.`;
+                    banner.classList.remove('hidden');
+                } else if (parsed && parsed.status === 'RESULT') {
+                    appState = parsed;
+                    showResultView();
+                }
+            } catch (e) {
+                console.error("Gagal memuat state tersimpan:", e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error("Gagal menyimpan state ke localStorage:", e);
+            }
+        }
+
+        function clearSavedSession(reloadUI = false) {
+            localStorage.removeItem(STORAGE_KEY);
+            if (reloadUI) {
+                document.getElementById('resume-banner').classList.add('hidden');
+            }
+        }
+
+        // ==================== CUSTOM MODAL HELPER (PENGGANTI ALERT/CONFIRM) ====================
+        function showModal({ title, message, confirmText = 'Ya, Lanjutkan', cancelText = 'Batal', showCancel = true, isDanger = false, onConfirm }) {
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            
+            const btnConfirm = document.getElementById('modal-confirm');
+            const btnCancel = document.getElementById('modal-cancel');
+            const iconBg = document.getElementById('modal-icon-bg');
+
+            btnConfirm.textContent = confirmText;
+            btnCancel.textContent = cancelText;
+            btnCancel.style.display = showCancel ? 'inline-block' : 'none';
+
+            if (isDanger) {
+                btnConfirm.className = 'px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-700 shadow-sm transition';
+                iconBg.className = 'w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0';
+            } else {
+                btnConfirm.className = 'px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-nu-700 hover:bg-nu-800 shadow-sm transition';
+                iconBg.className = 'w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const closeModal = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            btnCancel.onclick = closeModal;
+            btnConfirm.onclick = () => {
+                closeModal();
+                if (typeof onConfirm === 'function') onConfirm();
+            };
+        }
+
+        // ==================== NAVIGASI VIEW & MULAI UJIAN ====================
+        function startExam(event) {
+            event.preventDefault();
+            const nama = document.getElementById('input-nama').value.trim();
+            const kelas = document.getElementById('input-kelas').value;
+            const absen = document.getElementById('input-absen').value.trim();
+
+            if (!nama || !kelas || !absen) {
+                showModal({
+                    title: 'Data Belum Lengkap',
+                    message: 'Mohon lengkapi Nama Lengkap, Kelas, dan Nomor Absen terlebih dahulu sebelum memulai ujian.',
+                    confirmText: 'Mengerti',
+                    showCancel: false
+                });
+                return;
+            }
+
+            appState = {
+                status: 'EXAM',
+                student: { name: nama, kelas: kelas, absen: absen },
+                currentSection: 'PG',
+                currentIndex: 0,
+                pgAnswers: {},
+                pgDoubts: {},
+                essayAnswers: {},
+                essayDoubts: {},
+                remainingSeconds: TOTAL_DURATION_SECONDS,
+                startTime: Date.now(),
+                endTime: null
+            };
+
+            saveState();
+            enterExamInterface();
+        }
+
+        function resumeSession() {
+            enterExamInterface();
+        }
+
+        function enterExamInterface() {
+            document.getElementById('view-login').classList.add('hidden');
+            document.getElementById('view-result').classList.add('hidden');
+            document.getElementById('view-exam').classList.remove('hidden');
+
+            // Tampilkan kontrol header
+            const headerControls = document.getElementById('exam-header-controls');
+            headerControls.classList.remove('hidden');
+            headerControls.classList.add('flex');
+
+            document.getElementById('header-student-name').textContent = appState.student.name;
+            document.getElementById('header-student-meta').textContent = `${appState.student.kelas} • Absen ${appState.student.absen}`;
+
+            renderNavigationGrids();
+            renderCurrentQuestion();
+            startTimer();
+        }
+
+        // ==================== TIMER HITUNG MUNDUR ====================
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                if (appState.remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    finishExam(true);
+                    return;
+                }
+                appState.remainingSeconds--;
+                updateTimerDisplay();
+
+                // Simpan setiap 5 detik agar ringan namun aman
+                if (appState.remainingSeconds % 5 === 0) {
+                    saveState();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(appState.remainingSeconds / 60);
+            const secs = appState.remainingSeconds % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const displayEl = document.getElementById('timer-display');
+            const containerEl = document.getElementById('timer-container');
+
+            displayEl.textContent = formatted;
+
+            // Peringatan warna merah jika waktu kurang dari 5 menit
+            if (appState.remainingSeconds <= 300) {
+                displayEl.classList.remove('text-gold-400');
+                displayEl.classList.add('text-red-400');
+                containerEl.classList.add('border-red-500', 'bg-red-950/60');
+            } else {
+                displayEl.classList.add('text-gold-400');
+                displayEl.classList.remove('text-red-400');
+                containerEl.classList.remove('border-red-500', 'bg-red-950/60');
+            }
+        }
+
+        // ==================== RENDER SOAL & INTERAKSI ====================
+        function switchSection(section) {
+            appState.currentSection = section;
+            appState.currentIndex = 0;
+            saveState();
+            renderCurrentQuestion();
+            renderNavigationGrids();
+        }
+
+        function jumpToQuestion(section, index) {
+            appState.currentSection = section;
+            appState.currentIndex = index;
+            saveState();
+            renderCurrentQuestion();
+            renderNavigationGrids();
+
+            // Tutup drawer mobile jika terbuka
+            const sidebar = document.getElementById('nav-sidebar');
+            if (!sidebar.classList.contains('translate-x-full') && window.innerWidth < 1024) {
+                toggleMobileDrawer();
+            }
+        }
+
+        function renderCurrentQuestion() {
+            const isPG = appState.currentSection === 'PG';
+            const qList = isPG ? QUESTIONS_PG : QUESTIONS_URAIAN;
+            const qObj = qList[appState.currentIndex];
+
+            // Update Tab Active Styling
+            const tabPG = document.getElementById('tab-pg');
+            const tabUraian = document.getElementById('tab-uraian');
+            if (isPG) {
+                tabPG.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-nu-700 text-white shadow-sm';
+                tabUraian.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100';
+            } else {
+                tabUraian.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-nu-700 text-white shadow-sm';
+                tabPG.className = 'flex-1 py-2.5 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100';
+            }
+
+            // Update Header Kartu Soal
+            document.getElementById('q-type-label').textContent = isPG ? 'Bagian A • Pilihan Ganda' : 'Bagian B • Uraian';
+            document.getElementById('q-number-display').textContent = qObj.number;
+            document.getElementById('q-topic-badge').textContent = qObj.topic;
+
+            // Update Ilustrasi SVG (jika ada)
+            const illusBox = document.getElementById('q-illustration-box');
+            if (qObj.illustration) {
+                document.getElementById('q-illustration-svg').innerHTML = qObj.illustration;
+                document.getElementById('q-illustration-caption').textContent = qObj.illustrationCaption || '';
+                illusBox.classList.remove('hidden');
+            } else {
+                illusBox.classList.add('hidden');
+            }
+
+            // Update Teks Pertanyaan
+            document.getElementById('q-text').textContent = qObj.question;
+
+            // Render Opsi PG atau Textarea Uraian
+            const optionsContainer = document.getElementById('q-options-container');
+            const essayContainer = document.getElementById('q-essay-container');
+
+            if (isPG) {
+                optionsContainer.classList.remove('hidden');
+                essayContainer.classList.add('hidden');
+                optionsContainer.innerHTML = '';
+
+                const optionLetters = ['A', 'B', 'C', 'D'];
+                const selectedOpt = appState.pgAnswers[appState.currentIndex];
+
+                qObj.options.forEach((optText, idx) => {
+                    const isSelected = selectedOpt === idx;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = () => selectPGOption(idx);
+                    btn.className = `w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 group ${
+                        isSelected
+                            ? 'border-nu-600 bg-nu-50/80 shadow-sm'
+                            : 'border-slate-200 hover:border-nu-300 hover:bg-slate-50'
+                    }`;
+
+                    btn.innerHTML = `
+                        <span class="w-8 h-8 rounded-xl font-display font-bold text-sm flex items-center justify-center shrink-0 transition ${
+                            isSelected
+                                ? 'bg-nu-700 text-white'
+                                : 'bg-slate-100 text-slate-700 group-hover:bg-nu-100 group-hover:text-nu-800'
+                        }">${optionLetters[idx]}</span>
+                        <span class="text-sm sm:text-base text-slate-800 pt-1 leading-relaxed">${optText}</span>
+                    `;
+                    optionsContainer.appendChild(btn);
+                });
+            } else {
+                optionsContainer.classList.add('hidden');
+                essayContainer.classList.remove('hidden');
+                const textarea = document.getElementById('essay-textarea');
+                const currentVal = appState.essayAnswers[appState.currentIndex] || '';
+                textarea.value = currentVal;
+                document.getElementById('essay-char-count').textContent = `${currentVal.length} karakter`;
+            }
+
+            // Update Checkbox Ragu-ragu
+            const isDoubt = isPG
+                ? !!appState.pgDoubts[appState.currentIndex]
+                : !!appState.essayDoubts[appState.currentIndex];
+            document.getElementById('checkbox-doubt').checked = isDoubt;
+
+            // Update Status Tombol Sebelumnya & Selanjutnya
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNextLabel = document.getElementById('btn-next-label');
+
+            btnPrev.disabled = (isPG && appState.currentIndex === 0);
+
+            if (isPG && appState.currentIndex === QUESTIONS_PG.length - 1) {
+                btnNextLabel.textContent = 'Lanjut ke Uraian';
+            } else if (!isPG && appState.currentIndex === QUESTIONS_URAIAN.length - 1) {
+                btnNextLabel.textContent = 'Selesai Ujian';
+            } else {
+                btnNextLabel.textContent = 'Selanjutnya';
+            }
+
+            updateProgressBadges();
+        }
+
+        function selectPGOption(optionIndex) {
+            appState.pgAnswers[appState.currentIndex] = optionIndex;
+            saveState();
+            renderCurrentQuestion();
+            renderNavigationGrids();
+        }
+
+        function handleEssayInput(value) {
+            appState.essayAnswers[appState.currentIndex] = value;
+            document.getElementById('essay-char-count').textContent = `${value.length} karakter`;
+            saveState();
+            renderNavigationGrids();
+            updateProgressBadges();
+        }
+
+        function toggleDoubt() {
+            if (appState.currentSection === 'PG') {
+                const cur = !!appState.pgDoubts[appState.currentIndex];
+                appState.pgDoubts[appState.currentIndex] = !cur;
+            } else {
+                const cur = !!appState.essayDoubts[appState.currentIndex];
+                appState.essayDoubts[appState.currentIndex] = !cur;
+            }
+            saveState();
+            renderCurrentQuestion();
+            renderNavigationGrids();
+        }
+
+        function prevQuestion() {
+            if (appState.currentSection === 'PG') {
+                if (appState.currentIndex > 0) {
+                    appState.currentIndex--;
+                }
+            } else {
+                if (appState.currentIndex > 0) {
+                    appState.currentIndex--;
+                } else {
+                    // Kembali ke soal PG terakhir (nomor 40)
+                    appState.currentSection = 'PG';
+                    appState.currentIndex = QUESTIONS_PG.length - 1;
+                }
+            }
+            saveState();
+            renderCurrentQuestion();
+            renderNavigationGrids();
+        }
+
+        function nextQuestion() {
+            if (appState.currentSection === 'PG') {
+                if (appState.currentIndex < QUESTIONS_PG.length - 1) {
+                    appState.currentIndex++;
+                    saveState();
+                    renderCurrentQuestion();
+                    renderNavigationGrids();
+                } else {
+                    // Pindah ke Bagian B: Uraian No. 1
+                    appState.currentSection = 'URAIAN';
+                    appState.currentIndex = 0;
+                    saveState();
+                    renderCurrentQuestion();
+                    renderNavigationGrids();
+                }
+            } else {
+                if (appState.currentIndex < QUESTIONS_URAIAN.length - 1) {
+                    appState.currentIndex++;
+                    saveState();
+                    renderCurrentQuestion();
+                    renderNavigationGrids();
+                } else {
+                    confirmFinishExam();
+                }
+            }
+        }
+
+        function updateProgressBadges() {
+            const pgAnsweredCount = Object.keys(appState.pgAnswers).length;
+            const essayAnsweredCount = Object.values(appState.essayAnswers).filter(v => v && v.trim().length > 0).length;
+
+            document.getElementById('badge-pg-count').textContent = `${pgAnsweredCount}/40`;
+            document.getElementById('badge-uraian-count').textContent = `${essayAnsweredCount}/5`;
+        }
+
+        function renderNavigationGrids() {
+            // Grid PG (1 - 40)
+            const gridPG = document.getElementById('grid-nav-pg');
+            gridPG.innerHTML = '';
+            QUESTIONS_PG.forEach((q, idx) => {
+                const isActive = appState.currentSection === 'PG' && appState.currentIndex === idx;
+                const isAnswered = appState.pgAnswers[idx] !== undefined;
+                const isDoubt = !!appState.pgDoubts[idx];
+
+                let colorClass = 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
+                if (isDoubt) {
+                    colorClass = 'bg-amber-400 text-amber-950 border-amber-500 font-bold';
+                } else if (isAnswered) {
+                    colorClass = 'bg-nu-600 text-white border-nu-700 font-bold';
+                }
+
+                const activeRing = isActive ? 'ring-2 ring-blue-600 ring-offset-1' : '';
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => jumpToQuestion('PG', idx);
+                btn.className = `h-9 rounded-lg border text-xs font-semibold flex items-center justify-center transition ${colorClass} ${activeRing}`;
+                btn.textContent = q.number;
+                gridPG.appendChild(btn);
+            });
+
+            // Grid Uraian (1 - 5)
+            const gridUraian = document.getElementById('grid-nav-uraian');
+            gridUraian.innerHTML = '';
+            QUESTIONS_URAIAN.forEach((q, idx) => {
+                const isActive = appState.currentSection === 'URAIAN' && appState.currentIndex === idx;
+                const val = appState.essayAnswers[idx];
+                const isAnswered = val && val.trim().length > 0;
+                const isDoubt = !!appState.essayDoubts[idx];
+
+                let colorClass = 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
+                if (isDoubt) {
+                    colorClass = 'bg-amber-400 text-amber-950 border-amber-500 font-bold';
+                } else if (isAnswered) {
+                    colorClass = 'bg-nu-600 text-white border-nu-700 font-bold';
+                }
+
+                const activeRing = isActive ? 'ring-2 ring-blue-600 ring-offset-1' : '';
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => jumpToQuestion('URAIAN', idx);
+                btn.className = `h-9 rounded-lg border text-xs font-semibold flex items-center justify-center transition ${colorClass} ${activeRing}`;
+                btn.textContent = `U${q.number}`;
+                gridUraian.appendChild(btn);
+            });
+        }
+
+        function toggleMobileDrawer() {
+            const sidebar = document.getElementById('nav-sidebar');
+            const backdrop = document.getElementById('mobile-drawer-backdrop');
+            const isHidden = sidebar.classList.contains('translate-x-full');
+
+            if (isHidden) {
+                sidebar.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        // ==================== SELESAI UJIAN & PERHITUNGAN SKOR ====================
+        function confirmFinishExam() {
+            const pgAnswered = Object.keys(appState.pgAnswers).length;
+            const essayAnswered = Object.values(appState.essayAnswers).filter(v => v && v.trim().length > 0).length;
+            const totalUnanswered = (40 - pgAnswered) + (5 - essayAnswered);
+
+            let msg = `Anda telah menjawab ${pgAnswered} dari 40 soal Pilihan Ganda dan ${essayAnswered} dari 5 soal Uraian.`;
+            if (totalUnanswered > 0) {
+                msg += ` Masih ada ${totalUnanswered} soal yang belum dijawab. Apakah Anda yakin ingin mengakhiri dan mengumpulkan ujian sekarang?`;
+            } else {
+                msg += ` Semua soal telah dijawab. Apakah Anda yakin ingin mengumpulkan ujian sekarang?`;
+            }
+
+            showModal({
+                title: 'Kumpulkan Jawaban Ujian?',
+                message: msg,
+                confirmText: 'Ya, Selesai & Kumpulkan',
+                cancelText: 'Periksa Kembali',
+                onConfirm: () => finishExam(false)
+            });
+        }
+
+        function finishExam(isTimeUp = false) {
+            if (timerInterval) clearInterval(timerInterval);
+            appState.status = 'RESULT';
+            appState.endTime = Date.now();
+            saveState();
+
+            if (isTimeUp) {
+                showModal({
+                    title: 'Waktu Ujian Habis!',
+                    message: 'Alokasi waktu 90 menit telah berakhir. Jawaban Anda telah dikumpulkan secara otomatis.',
+                    confirmText: 'Lihat Hasil Ujian',
+                    showCancel: false,
+                    onConfirm: () => showResultView()
+                });
+            } else {
+                showResultView();
+            }
+        }
+
+        function showResultView() {
+            document.getElementById('view-login').classList.add('hidden');
+            document.getElementById('view-exam').classList.add('hidden');
+            document.getElementById('view-result').classList.remove('hidden');
+
+            // Sembunyikan timer di header
+            const headerControls = document.getElementById('exam-header-controls');
+            headerControls.classList.add('hidden');
+            headerControls.classList.remove('flex');
+
+            // Hitung Skor PG (Skala 100: setiap soal benar = 2.5 poin)
+            let correctCount = 0;
+            QUESTIONS_PG.forEach((q, idx) => {
+                if (appState.pgAnswers[idx] === q.correct) {
+                    correctCount++;
+                }
+            });
+            const pgScore = Math.round((correctCount / QUESTIONS_PG.length) * 100 * 10) / 10;
+
+            // Hitung Waktu Pengerjaan
+            const elapsedSec = Math.max(1, TOTAL_DURATION_SECONDS - appState.remainingSeconds);
+            const elapsedMin = Math.floor(elapsedSec / 60);
+            const elapsedRemSec = elapsedSec % 60;
+
+            const essayFilledCount = Object.values(appState.essayAnswers).filter(v => v && v.trim().length > 0).length;
+
+            // Populate Summary Card
+            document.getElementById('result-pg-score').textContent = pgScore;
+            document.getElementById('result-pg-detail').textContent = `Benar ${correctCount} dari 40 Soal`;
+            document.getElementById('res-name').textContent = appState.student.name;
+            document.getElementById('res-class-absen').textContent = `${appState.student.kelas} / No. Absen ${appState.student.absen}`;
+            document.getElementById('res-time-spent').textContent = `${elapsedMin} Menit ${elapsedRemSec} Detik`;
+            document.getElementById('res-essay-status').textContent = `${essayFilledCount} dari 5 Terisi`;
+
+            renderEssayReview();
+            renderPGReview('ALL');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderEssayReview() {
+            const container = document.getElementById('review-essay-list');
+            container.innerHTML = '';
+
+            QUESTIONS_URAIAN.forEach((q, idx) => {
+                const studentAns = (appState.essayAnswers[idx] || '').trim();
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm print-break-inside';
+
+                const rubricItems = q.rubric.map(point => `<li class="flex items-start gap-2"><span class="text-nu-600 font-bold">•</span><span>${point}</span></li>`).join('');
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-gold-100 text-amber-900">Uraian Nomor ${q.number}</span>
+                        <span class="text-xs text-slate-500">${q.topic} • Bobot Maksimal: ${q.maxScore} Poin</span>
+                    </div>
+                    <p class="font-semibold text-slate-900 text-sm sm:text-base mb-4">${q.question}</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Jawaban Anda:</div>
+                            <p class="text-sm text-slate-800 whitespace-pre-line leading-relaxed">${studentAns || '<em class="text-slate-400">Tidak dijawab</em>'}</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-nu-50/70 border border-nu-200">
+                            <div class="text-xs font-bold uppercase tracking-wider text-nu-800 mb-1.5">Kunci Jawaban & Pedoman Penskoran:</div>
+                            <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+                                ${rubricItems}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterPGReview(filterType) {
+            currentReviewFilter = filterType;
+            const btnAll = document.getElementById('filter-pg-all');
+            const btnCorrect = document.getElementById('filter-pg-correct');
+            const btnWrong = document.getElementById('filter-pg-wrong');
+
+            const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-nu-700 text-white';
+            const inactiveCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50';
+
+            btnAll.className = filterType === 'ALL' ? activeCls : inactiveCls;
+            btnCorrect.className = filterType === 'CORRECT' ? activeCls : inactiveCls;
+            btnWrong.className = filterType === 'WRONG' ? activeCls : inactiveCls;
+
+            renderPGReview(filterType);
+        }
+
+        function renderPGReview(filterType) {
+            const container = document.getElementById('review-pg-list');
+            container.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            QUESTIONS_PG.forEach((q, idx) => {
+                const userAns = appState.pgAnswers[idx];
+                const isCorrect = userAns === q.correct;
+
+                if (filterType === 'CORRECT' && !isCorrect) return;
+                if (filterType === 'WRONG' && isCorrect) return;
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl border p-5 sm:p-6 shadow-sm print-break-inside ${
+                    isCorrect ? 'border-emerald-200' : 'border-red-200'
+                }`;
+
+                const statusBadge = isCorrect
+                    ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">✓ Benar</span>`
+                    : `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-100 text-red-800">✕ ${userAns === undefined ? 'Tidak Dijawab' : 'Salah'}</span>`;
+
+                const optionsHTML = q.options.map((opt, optIdx) => {
+                    let rowStyle = 'border-slate-100 bg-slate-50/50 text-slate-600';
+                    let tag = '';
+
+                    if (optIdx === q.correct) {
+                        rowStyle = 'border-emerald-400 bg-emerald-50 text-emerald-950 font-medium';
+                        tag = '<span class="ml-auto text-xs font-bold text-emerald-700 shrink-0">[Kunci Jawaban]</span>';
+                    } else if (optIdx === userAns && !isCorrect) {
+                        rowStyle = 'border-red-300 bg-red-50 text-red-950';
+                        tag = '<span class="ml-auto text-xs font-bold text-red-600 shrink-0">[Jawaban Anda]</span>';
+                    }
+
+                    return `
+                        <div class="p-3 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 ${rowStyle}">
+                            <span class="font-bold shrink-0">${letters[optIdx]}.</span>
+                            <span>${opt}</span>
+                            ${tag}
+                        </div>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-bold text-sm text-slate-900">Soal No. ${q.number}</span>
+                            <span class="text-xs text-slate-400">• ${q.topic}</span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+                    ${q.illustration ? `<div class="mb-3 flex justify-center">${q.illustration}</div>` : ''}
+                    <p class="text-sm sm:text-base font-medium text-slate-900 mb-3 leading-relaxed">${q.question}</p>
+                    <div class="space-y-2 mb-4">${optionsHTML}</div>
+                    <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 text-xs sm:text-sm text-slate-700">
+                        <strong class="text-blue-900">Pembahasan:</strong> ${q.explanation}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function confirmResetExam() {
+            showModal({
+                title: 'Reset & Ulangi Ujian?',
+                message: 'Seluruh skor dan riwayat jawaban pada sesi ini akan dihapus dan Anda akan kembali ke halaman awal. Lanjutkan?',
+                confirmText: 'Ya, Reset Ujian',
+                isDanger: true,
+                onConfirm: () => {
+                    clearSavedSession(false);
+                    location.reload();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
